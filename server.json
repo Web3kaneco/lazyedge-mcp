@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "net.lazyedge/lazyedge",
   "title": "LazyEdge",
-  "description": "LazyEdge prices NBA and NFL games beside live markets, and one game in each league is free daily.",
-  "version": "1.2.0",
+  "description": "NBA and NFL games priced beside live markets. Free: one NBA game a day, one NFL game on NFL days.",
+  "version": "1.2.1",
   "websiteUrl": "https://lazyedge.net/mcp?ref=registry",
   "icons": [
     { "src": "https://lazyedge.net/apple-touch-icon.png", "mimeType": "image/png", "sizes": ["180x180"] },

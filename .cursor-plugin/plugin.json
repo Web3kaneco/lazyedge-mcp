@@ -1,0 +1,15 @@
+{
+  "name": "lazyedge",
+  "version": "1.0.0",
+  "description": "NBA and NFL model win probabilities, projections and player props beside live Kalshi and Polymarket prices, read only. One NBA game a day, and one NFL game on NFL days, is free with no key.",
+  "author": {
+    "name": "Lazy Ventures Inc.",
+    "email": "support@lazyedge.net"
+  },
+  "homepage": "https://lazyedge.net/mcp",
+  "repository": "https://github.com/Web3kaneco/lazyedge-mcp",
+  "license": "MIT",
+  "keywords": ["nba", "nfl", "sports", "predictions", "prediction-markets", "kalshi", "polymarket", "player-props", "mcp"],
+  "logo": "assets/logo.png",
+  "mcpServers": ".mcp.json"
+}

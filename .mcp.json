@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lazyedge": {
+      "type": "http",
+      "url": "https://api.lazyedge.net/v1/mcp?via=cursor-plugin"
+    }
+  }
+}

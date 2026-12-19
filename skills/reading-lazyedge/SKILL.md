@@ -1,6 +1,6 @@
 ---
 name: reading-lazyedge
-description: How to read and present LazyEdge's NBA and NFL numbers correctly. Use whenever an answer uses any LazyEdge tool (free_game, nba_games, nfl_games, nba_props, nfl_props, nba_spreads, nba_totals, nba_news, nba_hit_rates, line_moves, nfl_prop_pairs, results, lazyedge_account), so every number is stated with its time, its phase and what it means.
+description: How to read and present LazyEdge's NBA and NFL numbers correctly. Use whenever an answer uses any LazyEdge tool (free_game, nba_games, nfl_games, nba_props, nfl_props, nba_spreads, nba_totals, nba_news, nba_hit_rates, line_moves, nfl_prop_pairs, results, team_trends, matchup_history, market_history, player_trends, lazyedge_account), so every number is stated with its time, its phase and what it means.
 allowed-tools: mcp__plugin_lazyedge_lazyedge__free_game mcp__plugin_lazyedge_lazyedge__lazyedge_account
 ---
 
@@ -30,7 +30,7 @@ Without a LazyEdge plan, the connector opens one NBA game a day in full, and one
 - Call `free_game` to name today's free game.
 - For a locked game, give what the tool returns (the matchup, the start time, the score) and say that a LazyEdge plan opens every game at lazyedge.net/subscribe.
 - Never estimate, guess or fill in a number for a locked game.
-- The graded record (`results`) and NBA hit rates (`nba_hit_rates`) are free in full.
+- The graded record (`results`), NBA hit rates (`nba_hit_rates`) and the research tools on finished games (`team_trends`, `matchup_history`, `market_history`, `player_trends`) are free in full.
 - `lazyedge_account` says whether this connection is signed in and which plan it holds. Set `sign_in` to true only when the person asks to sign in.
 
 ## Data, not advice

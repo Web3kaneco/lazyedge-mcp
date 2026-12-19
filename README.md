@@ -15,13 +15,16 @@ This repository holds the setup and the listing files only. The server itself is
 
 ## Add it
 
-**Claude** (claude.ai and the Claude apps), free with no key:
+**Claude**, the easiest way: in Claude, on the web, in the desktop app or on your phone, open LazyEdge in Claude's connectors directory, [https://claude.ai/directory/lazy-edge](https://claude.ai/directory/lazy-edge), and choose Connect. It opens today's free game with no account.
+
+**Claude as a custom connector**, for members and anyone who prefers it:
 ```
 Customize > Connectors > Add > Add custom connector
 Name: LazyEdge
 URL:  https://api.lazyedge.net/v1/mcp?via=github
 Sign-in: No sign-in
 ```
+With no sign-in it is the free version. With sign-in, a member adds `https://api.lazyedge.net/v1/mcp` instead, keeps the sign-in method on OAuth, and signs in with their LazyEdge account on the LazyEdge page that appears, and every game opens. Any LazyEdge plan works, and the steps for adding it with a key instead are on [lazyedge.net/mcp](https://lazyedge.net/mcp).
 
 **ChatGPT** (on the web), free with no key:
 ```

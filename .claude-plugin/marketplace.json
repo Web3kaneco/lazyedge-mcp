@@ -1,0 +1,16 @@
+{
+  "name": "lazyedge",
+  "owner": {
+    "name": "LazyEdge",
+    "email": "support@lazyedge.net"
+  },
+  "description": "LazyEdge's NBA and NFL data for Claude: our numbers beside the live market price, graded in public.",
+  "plugins": [
+    {
+      "name": "lazyedge",
+      "source": "./",
+      "description": "LazyEdge's own NBA and NFL numbers beside the live Kalshi and Polymarket prices, with skills for tonight's slate, player props, a single game and how the picks graded.",
+      "version": "1.0.0"
+    }
+  ]
+}

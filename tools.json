@@ -1,0 +1,455 @@
+{
+  "server": "https://api.lazyedge.net/v1/mcp",
+  "transport": "streamable-http",
+  "tools": [
+    {
+      "name": "free_game",
+      "title": "Today's free game",
+      "description": "Today's free game, open to everyone without a key: the league, the matchup, the start time, our number on it now with the time it was produced and whether it is pregame or live, how far it has moved since the start, and which tools open the rest of it. Call this first without a key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Today's free game",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nba_games",
+      "title": "NBA games today",
+      "description": "Every NBA game today, before the tip and in play: the team our number has winning (`pick`) and our chance (`pick_p`), what our pregame picks at that chance have won this season, the market price on our pick, the edge, the score and the clock. Without a key it lists every game with its matchup, start time and score, and our numbers appear on today's free game only: every other game is marked locked and carries none of them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "live_only": {
+            "type": "boolean",
+            "description": "Only games in play."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "NBA games today",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nba_props",
+      "title": "NBA player props",
+      "description": "NBA player props for today's games: the line, our projection, our chance of the over, the market's and the edge in percentage points, live once a game starts. Largest edges first by size, on either side: a negative edge means the market prices the over above our chance. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "One NBA game, by the game_id that nba_games returns (an ESPN event id). Today's games when left out."
+          },
+          "player": {
+            "type": "string",
+            "description": "Part of a player's name."
+          },
+          "stat": {
+            "type": "string",
+            "enum": [
+              "pts",
+              "reb",
+              "ast",
+              "3pm"
+            ],
+            "description": "pts (points), reb (rebounds), ast (assists) or 3pm (threes made). Every stat when left out."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Rows to return, largest edge first by size, negative edges included."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "NBA player props",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nba_spreads",
+      "title": "NBA spreads",
+      "description": "Every NBA spread line on Kalshi and Polymarket for a game or a team today: our chance the team covers, the price on each venue and the edge, largest first by size, negative edges included. The same line on both venues side by side shows where it is priced lower. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "One NBA game, by the game_id that nba_games returns (an ESPN event id). Today's games when left out."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team code, such as NY, LAL or BOS."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Rows to return, largest edge first by size, negative edges included."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "NBA spreads",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nba_totals",
+      "title": "NBA totals",
+      "description": "Each NBA game's total today: the market's line and price beside our projected total, pregame and live. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "One NBA game, by the game_id that nba_games returns (an ESPN event id). Today's games when left out."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team code, such as NY, LAL or BOS."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "NBA totals",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nba_news",
+      "title": "NBA news",
+      "description": "NBA player and team news, newest first: a player newly listed on the injury report, a status that moved, a player off the report, and each team's confirmed starters, each with the game it is for, when it was seen, and one plain sentence. For a game, a team or a player it also gives everyone on the injury report now (current_status: status, reason and when we recorded it), however long ago they were listed, and the game's confirmed starters or that none are yet. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "One NBA game, by the game_id that nba_games returns (an ESPN event id). Today's games when left out."
+          },
+          "team": {
+            "type": "string",
+            "description": "Team code, such as NY, LAL or BOS."
+          },
+          "player": {
+            "type": "string",
+            "description": "Part of a player's name."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "listed",
+              "status_change",
+              "off_report",
+              "starters"
+            ],
+            "description": "listed, status_change, off_report or starters. Every kind when left out."
+          },
+          "since": {
+            "type": "string",
+            "description": "ISO-8601 time; news seen after it (the last 24 hours when left out, 14 days at most)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Rows to return, largest edge first by size, negative edges included."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "NBA news",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nba_hit_rates",
+      "title": "NBA hit rates",
+      "description": "How often an NBA player has gone over a line: his recent game log for a stat, his averages, and with a line how many of his last 5, last 10 and season games went over it.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "player"
+        ],
+        "properties": {
+          "player": {
+            "type": "string",
+            "description": "The player's name."
+          },
+          "stat": {
+            "type": "string",
+            "enum": [
+              "pts",
+              "reb",
+              "ast",
+              "3pm",
+              "pra",
+              "stl",
+              "blk"
+            ],
+            "description": "pts, reb, ast, 3pm (threes made), pra (points, rebounds and assists), stl or blk. Points, rebounds, assists, threes and pra when left out."
+          },
+          "line": {
+            "type": "number",
+            "description": "Count the games over this line."
+          },
+          "games": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 82,
+            "description": "How many of his most recent games to read (10 when left out)."
+          }
+        }
+      },
+      "annotations": {
+        "title": "NBA hit rates",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "line_moves",
+      "title": "Line moves",
+      "description": "DraftKings' opening spread, total and moneyline beside its line now for each game still to start, with which way each moved relative to our number. Largest moves first. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "description": "nba or nfl (nba when left out)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Line moves",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nfl_games",
+      "title": "NFL games this week",
+      "description": "This week's NFL games: our pick and chance, our projected score, the market's chance, our margin and total beside the spread and total lines, and the strongest edge on each game. Without a key it lists every game with its matchup, start time and score, and our numbers appear on today's free game only: every other game is marked locked and carries none of them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "NFL games this week",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nfl_props",
+      "title": "NFL player props",
+      "description": "NFL player props this week where a venue lists a line: our mean and median projection, our chance of the over at the line, the market's and the edge. Largest edges first by size, on either side, role questions left out. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "One NFL game, by the game_id that nfl_games returns, such as 2026_11_IND_HOU. Every game this week when left out."
+          },
+          "player": {
+            "type": "string",
+            "description": "Part of a player's name."
+          },
+          "stat": {
+            "type": "string",
+            "enum": [
+              "pass_yds",
+              "rush_yds",
+              "rec_yds",
+              "receptions"
+            ],
+            "description": "pass_yds (passing yards), rush_yds (rushing yards), rec_yds (receiving yards) or receptions. Every stat when left out."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Rows to return, largest edge first by size, negative edges included."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "NFL player props",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nfl_prop_pairs",
+      "title": "NFL same-game prop pairs",
+      "description": "Same-game NFL prop pairs this week whose legs move together (a QB's passing yards with a teammate's receiving yards or catches, one receiver's catches with his yards): our chance both overs hit priced together with the correlation measured on every season since 2019, beside the two chances multiplied, and our chance and the market's on each leg. Strongest first; `favoured` marks a pair whose two overs we both favour at or above the market. With game_id and two legs it prices those two props instead, any two in the game, over or under, at any line. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "description": "One NFL game, by the game_id that nfl_games returns, such as 2026_11_IND_HOU. Every game this week when left out."
+          },
+          "favoured_only": {
+            "type": "boolean",
+            "description": "Only pairs whose two overs we both favour."
+          },
+          "legs": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Two props in the game named by game_id, to price together. The line is the venue's main line when left out; p_over prices on your own chance, such as a live one.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "player",
+                "stat"
+              ],
+              "properties": {
+                "player": {
+                  "type": "string",
+                  "description": "The player's name."
+                },
+                "stat": {
+                  "type": "string",
+                  "enum": [
+                    "pass_yds",
+                    "rush_yds",
+                    "rec_yds",
+                    "receptions"
+                  ]
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "OVER",
+                    "UNDER"
+                  ],
+                  "description": "OVER when left out."
+                },
+                "line": {
+                  "type": "number",
+                  "description": "The venue's main line when left out."
+                },
+                "p_over": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1,
+                  "description": "Your own chance of the over, to price on instead of ours."
+                }
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Rows to return, largest edge first by size, negative edges included."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "NFL same-game prop pairs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "results",
+      "title": "Graded record",
+      "description": "How our numbers have graded: an NBA night or NFL week (the newest by default), each finished game with our pregame call on the winner, the spread and the total and whether it was right, and the season totals against the market. Free without a key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "description": "nba or nfl (nba when left out)."
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "An NBA night, YYYY-MM-DD (newest when left out)."
+          },
+          "week": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 22,
+            "description": "An NFL week this season (newest when left out)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Graded record",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "lazyedge_account",
+      "title": "LazyEdge account",
+      "description": "Says whether this connection is signed in to a LazyEdge account, which plan the account holds and what that plan opens here. Accounts on a LazyEdge plan see every NBA and NFL game here; without a sign-in the connector answers with the free version. Set sign_in to true only when the user asks to sign in or connect their LazyEdge account, or asks for a game the free version does not open: that starts the LazyEdge sign-in.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sign_in": {
+            "type": "boolean",
+            "default": false,
+            "description": "True starts the LazyEdge sign-in when this connection is not signed in. Set it only when the user asks to sign in or connect their LazyEdge account, or asks for a game the free version does not open."
+          }
+        }
+      },
+      "annotations": {
+        "title": "LazyEdge account",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

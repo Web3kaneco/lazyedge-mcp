@@ -1,7 +1,6 @@
 ---
 name: results
 description: How LazyEdge's NBA and NFL picks graded, for a night, a week or the season, against the final scores and the market, misses included. Free with no account. Use when someone asks how LazyEdge did, whether its picks are any good, or for its record. Takes an optional sport, date or week.
-allowed-tools: mcp__plugin_lazyedge_lazyedge__results
 ---
 
 # How the picks graded

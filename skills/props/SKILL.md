@@ -1,7 +1,6 @@
 ---
 name: props
 description: LazyEdge's player prop numbers for the NBA and NFL, where our chance of the over sits furthest from the market's, with each NBA player's hit rate over the same line. Use when someone asks about player props, a player's line, or where the model and the market disagree on props. Takes an optional player, stat, team or game.
-allowed-tools: mcp__plugin_lazyedge_lazyedge__nba_props mcp__plugin_lazyedge_lazyedge__nfl_props mcp__plugin_lazyedge_lazyedge__nba_hit_rates mcp__plugin_lazyedge_lazyedge__nba_games mcp__plugin_lazyedge_lazyedge__nfl_games mcp__plugin_lazyedge_lazyedge__free_game
 ---
 
 # Player props

@@ -1,7 +1,7 @@
 {
   "name": "lazyedge",
   "displayName": "LazyEdge",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "LazyEdge's own NBA and NFL numbers beside the live Kalshi and Polymarket prices, before the start and in play, with skills for tonight's slate, player props, a single game, how the picks graded and research into past games. One NBA game a day, and one NFL game on NFL days, is free with no account.",
   "author": {
     "name": "Lazy Ventures Inc.",
@@ -11,8 +11,18 @@
   "homepage": "https://lazyedge.net/mcp",
   "repository": "https://github.com/Web3kaneco/lazyedge-mcp",
   "license": "MIT",
-  "keywords": ["nba", "nfl", "sports", "sports-data", "predictions", "prediction-markets", "kalshi", "polymarket", "player-props"],
-  "icon": "./assets/logo.png",
+  "keywords": [
+    "nba",
+    "nfl",
+    "sports",
+    "sports-data",
+    "predictions",
+    "prediction-markets",
+    "kalshi",
+    "polymarket",
+    "player-props"
+  ],
+  "icon": "./assets/icon.png",
   "documentationUrl": "https://lazyedge.net/mcp",
   "supportUrl": "https://lazyedge.net/contact",
   "privacyPolicyUrl": "https://lazyedge.net/privacy",

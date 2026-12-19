@@ -1,7 +1,6 @@
 ---
 name: tonight
 description: Tonight's NBA and NFL slate from LazyEdge in one brief, with each game's start time, our winner and chance, the market price beside it, the biggest disagreements with the market, the lines that moved and the late injury news. Use when someone asks what is on tonight, who LazyEdge has winning, or for today's picks. Takes an optional sport, nba or nfl.
-allowed-tools: mcp__plugin_lazyedge_lazyedge__free_game mcp__plugin_lazyedge_lazyedge__nba_games mcp__plugin_lazyedge_lazyedge__nfl_games mcp__plugin_lazyedge_lazyedge__line_moves mcp__plugin_lazyedge_lazyedge__nba_news
 ---
 
 # Tonight's slate

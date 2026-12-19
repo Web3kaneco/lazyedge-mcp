@@ -1,7 +1,6 @@
 ---
 name: game
 description: One NBA or NFL game end to end from LazyEdge, with our winner and chance beside the market, the spread and total lines with our chance at each, the player props, the injury news, the line moves, and the score and live numbers once it starts. Use when someone asks about a specific game or team tonight or this week. Takes a team or a matchup.
-allowed-tools: mcp__plugin_lazyedge_lazyedge__nba_games mcp__plugin_lazyedge_lazyedge__nfl_games mcp__plugin_lazyedge_lazyedge__nba_spreads mcp__plugin_lazyedge_lazyedge__nba_totals mcp__plugin_lazyedge_lazyedge__nba_props mcp__plugin_lazyedge_lazyedge__nba_news mcp__plugin_lazyedge_lazyedge__nfl_props mcp__plugin_lazyedge_lazyedge__nfl_prop_pairs mcp__plugin_lazyedge_lazyedge__line_moves mcp__plugin_lazyedge_lazyedge__free_game
 ---
 
 # One game

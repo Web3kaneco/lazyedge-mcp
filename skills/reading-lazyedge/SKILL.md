@@ -1,7 +1,6 @@
 ---
 name: reading-lazyedge
 description: How to read and present LazyEdge's NBA and NFL numbers correctly. Use whenever an answer uses any LazyEdge tool (free_game, nba_games, nfl_games, nba_props, nfl_props, nba_spreads, nba_totals, nba_news, nba_hit_rates, line_moves, nfl_prop_pairs, results, team_trends, matchup_history, market_history, player_trends, lazyedge_account), so every number is stated with its time, its phase and what it means.
-allowed-tools: mcp__plugin_lazyedge_lazyedge__free_game mcp__plugin_lazyedge_lazyedge__lazyedge_account
 ---
 
 # Reading LazyEdge

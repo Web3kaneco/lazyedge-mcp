@@ -1,6 +1,13 @@
 name: Refresh tools.json
 
 # Once a day, read the live server's tool list and commit tools.json only when a tool changed.
+#
+# tools.json is the server's tools/list answer exactly as https://api.lazyedge.net/v1/mcp returns it, with no
+# timestamp, so this job commits only when a tool really changes.  The server is hosted, so this repository holds no
+# server code; directories that count a server's tools by reading its repository read tools.json instead.
+#
+# The reader lives here, in the workflow, rather than as a script in the repository: Claude's plugin directory accepts
+# scripts in a plugin repository only from verified organizations (2026-12-19).
 on:
   schedule:
     - cron: "17 11 * * *"
@@ -23,7 +30,27 @@ jobs:
         with:
           python-version: "3.12"
       - name: Read the live tool list
-        run: python scripts/update_tools.py
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+          from pathlib import Path
+
+          SERVER = "https://api.lazyedge.net/v1/mcp"
+          body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).encode()
+          req = urllib.request.Request(SERVER, data=body, headers={
+              "Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+              "User-Agent": "lazyedge-mcp-tools-refresh"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              answer = json.loads(r.read())
+          tools = (answer.get("result") or {}).get("tools")
+          if not tools:
+              raise SystemExit(f"no tools in the answer: {json.dumps(answer)[:300]}")
+          out = {"server": SERVER, "transport": "streamable-http", "tools": tools}
+          text = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+          Path("tools.json").write_text(text, encoding="utf-8", newline="\n")
+          print(f"wrote tools.json: {len(tools)} tools")
+          PY
       - name: Commit if it changed
         run: |
           if git diff --quiet -- tools.json; then

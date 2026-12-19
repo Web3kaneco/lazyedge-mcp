@@ -17,7 +17,7 @@ This repository holds the setup and the listing files only. The server itself is
 
 **Claude**, the easiest way: in Claude, on the web, in the desktop app or on your phone, open LazyEdge in Claude's connectors directory, [https://claude.ai/directory/lazy-edge](https://claude.ai/directory/lazy-edge), and choose Connect. It opens today's free game with no account.
 
-**The LazyEdge plugin for Claude** bundles this server with six skills: tonight's slate, player props, one game end to end, how the picks graded, research into past games (team trends against the spread and the total, head to head, the market's record, and player splits such as the games a teammate missed), and how to read LazyEdge's numbers. In Claude Code, install it in one step:
+**The LazyEdge plugin for Claude** bundles this server with six skills: tonight's slate, player props, one game end to end, how the picks graded, research into past games (team trends against the spread and the total, head to head, the market's record, and player splits such as the games a teammate missed), and how to read LazyEdge's numbers. Its files are in the `claude/` folder. In Claude Code, install it in one step:
 
 ```
 /plugin install lazyedge --marketplace Web3kaneco/lazyedge-mcp

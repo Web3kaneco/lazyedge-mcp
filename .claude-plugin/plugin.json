@@ -1,8 +1,8 @@
 {
   "name": "lazyedge",
   "displayName": "LazyEdge",
-  "version": "1.0.0",
-  "description": "LazyEdge's own NBA and NFL numbers beside the live Kalshi and Polymarket prices, before the start and in play, with skills for tonight's slate, player props, a single game and how the picks graded. One NBA game a day, and one NFL game on NFL days, is free with no account.",
+  "version": "1.1.0",
+  "description": "LazyEdge's own NBA and NFL numbers beside the live Kalshi and Polymarket prices, before the start and in play, with skills for tonight's slate, player props, a single game, how the picks graded and research into past games. One NBA game a day, and one NFL game on NFL days, is free with no account.",
   "author": {
     "name": "Lazy Ventures Inc.",
     "email": "support@lazyedge.net",

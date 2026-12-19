@@ -86,6 +86,8 @@ Then ask, for example: *"What is LazyEdge's free game today, and who does it hav
 | `results` | How our numbers have graded: an NBA night or NFL week, each finished game's pregame call on the winner, the spread and the total and whether it was right, and the season totals against the market |
 | `lazyedge_account` | Whether this connection is signed in to a LazyEdge account, which plan the account holds and what that plan opens here; it starts the LazyEdge sign-in only when the user asks to connect an account |
 
+Every tool's full definition, with its inputs, is in [tools.json](tools.json), refreshed each day from the live server.
+
 Without a key, the game tools answer in full for today's free game only, and `results` and `nba_hit_rates` are free in full. Every number says when it was produced and whether it is pregame or live.
 
 ## Links

@@ -2,6 +2,8 @@
 
 # LazyEdge MCP server
 
+[![LazyEdge MCP connector](https://glama.ai/mcp/connectors/net.lazyedge/lazyedge/badges/score.svg)](https://glama.ai/mcp/connectors/net.lazyedge/lazyedge)
+
 LazyEdge prices every NBA and NFL game with its own model, before the start and during play, and sets each number beside the live Kalshi and Polymarket price. This is its remote MCP server. Add it to Claude, ChatGPT, Cursor, VS Code, Cline or any MCP client and ask about tonight's games in plain language.
 
 - **Server:** `https://api.lazyedge.net/v1/mcp` (Streamable HTTP)
@@ -35,7 +37,7 @@ claude mcp add --transport http lazyedge "https://api.lazyedge.net/v1/mcp?via=gi
 claude mcp add --transport http lazyedge "https://api.lazyedge.net/v1/mcp?via=github" --header "Authorization: Bearer YOUR_KEY"
 ```
 
-**Cursor**: install the LazyEdge plugin from the Cursor Marketplace, or add this to `~/.cursor/mcp.json` (leave out `headers` for the free version):
+**Cursor**: add LazyEdge by its address. Put this in `~/.cursor/mcp.json`, or in `.cursor/mcp.json` inside a project (leave out `headers` for the free version):
 ```json
 {
   "mcpServers": {
@@ -70,26 +72,28 @@ Then ask, for example: *"What is LazyEdge's free game today, and who does it hav
 
 | Tool | What it answers |
 |---|---|
-| `free_game` | Today's free game: the matchup, start time, our number now with when it was produced, and how far it has moved since the start |
-| `nba_games` | Every NBA game today: the team our number has winning and our chance, the market price, the score and the clock |
-| `nba_props` | NBA player props: the line, our projection, our chance of the over beside the market's, live once a game starts |
-| `nba_spreads` | Every NBA spread line on Kalshi and Polymarket: our chance the team covers beside each venue's price |
-| `nba_totals` | Each NBA game's total: the market's line and price beside our projected total, pregame and live |
-| `nba_news` | NBA injury report changes and confirmed starters, newest first |
-| `nba_hit_rates` | How often a player has gone over a line in his last 5, last 10 and season games |
-| `line_moves` | DraftKings' opening lines beside its lines now, and which way each moved relative to our number |
-| `nfl_games` | This week's NFL games: our pick and chance, projected score, margin and total beside the market |
-| `nfl_props` | NFL player props: our projection and chance of the over beside the market's |
-| `nfl_prop_pairs` | Same-game NFL prop pairs whose legs move together, priced together |
-| `results` | How our numbers graded: an NBA night or NFL week, each game's pregame call and whether it was right |
+| `free_game` | Today's free game, open to everyone without a key: the league, the matchup, the start time, our number now with when it was produced and whether it is pregame or live, how far it has moved since the start, and which tools open the rest of it |
+| `nba_games` | Every NBA game today, before the tip and in play: the team our number has winning and our chance, what our pregame picks at that chance have won this season, the market price on our pick, the edge, the score and the clock |
+| `nba_props` | NBA player props for today's games: the line, our projection, our chance of the over beside the market's and the edge in percentage points, live once a game starts |
+| `nba_spreads` | Every NBA spread line on Kalshi and Polymarket for a game or a team today: our chance the team covers, the price on each venue and the edge |
+| `nba_totals` | Each NBA game's total today: the market's line and price beside our projected total, pregame and live |
+| `nba_news` | NBA player and team news, newest first: injury report changes and confirmed starters, and for a game, a team or a player, everyone on the injury report now |
+| `nba_hit_rates` | How often an NBA player has gone over a line: his recent game log for a stat, his averages, and how many of his last 5, last 10 and season games went over it |
+| `line_moves` | DraftKings' opening spread, total and moneyline beside its line now for each game still to start, and which way each moved relative to our number |
+| `nfl_games` | This week's NFL games: our pick and chance, our projected score, the market's chance, our margin and total beside the spread and total lines, and the strongest edge on each game |
+| `nfl_props` | NFL player props this week where a venue lists a line: our mean and median projection, our chance of the over at the line beside the market's, and the edge |
+| `nfl_prop_pairs` | Same-game NFL prop pairs whose legs move together: our chance both overs hit, priced together with the correlation measured since 2019, beside the two chances multiplied and each leg's chance and market price |
+| `results` | How our numbers have graded: an NBA night or NFL week, each finished game's pregame call on the winner, the spread and the total and whether it was right, and the season totals against the market |
+| `lazyedge_account` | Whether this connection is signed in to a LazyEdge account, which plan the account holds and what that plan opens here; it starts the LazyEdge sign-in only when the user asks to connect an account |
 
-Every number says when it was produced and whether it is pregame or live.
+Without a key, the game tools answer in full for today's free game only, and `results` and `nba_hit_rates` are free in full. Every number says when it was produced and whether it is pregame or live.
 
 ## Links
 
 - Setup page: [lazyedge.net/mcp](https://lazyedge.net/mcp)
 - The graded record: [lazyedge.net/results](https://lazyedge.net/results)
 - API reference: [lazyedge.net/api-docs](https://lazyedge.net/api-docs)
+- Glama listing, where every tool can be read and the server tried in a browser: [glama.ai/mcp/connectors/net.lazyedge/lazyedge](https://glama.ai/mcp/connectors/net.lazyedge/lazyedge)
 - Privacy: [lazyedge.net/privacy](https://lazyedge.net/privacy), terms: [lazyedge.net/terms](https://lazyedge.net/terms)
 - Support: support@lazyedge.net
 

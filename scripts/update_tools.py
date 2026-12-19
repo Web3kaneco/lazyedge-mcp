@@ -37,7 +37,7 @@ def main(argv: list[str]) -> int:
         same = OUT.exists() and OUT.read_text(encoding="utf-8") == text
         print("tools.json matches the live server" if same else "tools.json differs from the live server")
         return 0 if same else 1
-    OUT.write_text(text, encoding="utf-8")
+    OUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote {OUT.name}: {len(json.loads(text)['tools'])} tools")
     return 0
 

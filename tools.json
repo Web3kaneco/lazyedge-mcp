@@ -430,6 +430,186 @@
       }
     },
     {
+      "name": "team_trends",
+      "title": "Team trends",
+      "description": "How an NBA or NFL team's finished games this season have landed: its record straight up, against the closing spread and over or under the closing total, split home and away, as the favorite and the underdog, over its last 10 and, in the NBA, on the second night of a back-to-back, with its average margin and total and how our pregame numbers did on its games. Every figure carries its number of games and its dates. Free without a key.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "team"
+        ],
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "description": "nba or nfl (nba when left out)."
+          },
+          "team": {
+            "type": "string",
+            "description": "A team by its code or its name, such as BOS, Boston or Celtics."
+          },
+          "last_n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 82,
+            "description": "Only the team's most recent games, this many (every game when left out)."
+          },
+          "venue": {
+            "type": "string",
+            "enum": [
+              "home",
+              "away"
+            ],
+            "description": "home for its home games only, away for its road games only."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Team trends",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "matchup_history",
+      "title": "Matchup history",
+      "description": "Two NBA or NFL teams' meetings this season: the date, where it was played, the final, the closing spread and total, who covered and whether it went over or under, and our pregame call on each game. Free without a key.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "team_a",
+          "team_b"
+        ],
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "description": "nba or nfl (nba when left out)."
+          },
+          "team_a": {
+            "type": "string",
+            "description": "One team, by its code or its name, such as BOS or Celtics."
+          },
+          "team_b": {
+            "type": "string",
+            "description": "The other team, by its code or its name, such as NY or Knicks."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Matchup history",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "market_history",
+      "title": "Market history",
+      "description": "How the closing line itself has done this season in the NBA or the NFL: how often favorites won and covered by the size of the spread, home favorites beside road favorites, how often games went over by the size of the total, and, where a spread or total moved a point or more from the open to the close, how often the side it moved toward came in. It says which book or source each line is from. Free without a key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "description": "nba or nfl (nba when left out)."
+          },
+          "team": {
+            "type": "string",
+            "description": "Only games with this team, by its code or its name (every game when left out)."
+          },
+          "since": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Only games on or after this date, YYYY-MM-DD (the whole season when left out)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Market history",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "player_trends",
+      "title": "Player trends",
+      "description": "A player's finished games this season in one stat: his average, home and away, against one opponent, and in the games a named teammate did not play, each with its number of games and its dates, and with a line how often each went over it. NBA stats, and the NFL's passing, rushing and receiving yards and catches. Free without a key.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "player",
+          "stat"
+        ],
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "description": "nba or nfl (taken from the stat when left out: an NFL stat means the NFL)."
+          },
+          "player": {
+            "type": "string",
+            "description": "The player's name, or a part of it that names one player."
+          },
+          "stat": {
+            "type": "string",
+            "enum": [
+              "pts",
+              "reb",
+              "ast",
+              "3pm",
+              "stl",
+              "blk",
+              "pra",
+              "pass_yds",
+              "rush_yds",
+              "rec_yds",
+              "receptions"
+            ],
+            "description": "NBA: pts, reb, ast, 3pm (threes made), pra (points, rebounds and assists), stl or blk. NFL: pass_yds, rush_yds, rec_yds (receiving yards) or receptions."
+          },
+          "line": {
+            "type": "number",
+            "description": "Count the games over this line in every split."
+          },
+          "opponent": {
+            "type": "string",
+            "description": "Also his games against this team, by its code or its name."
+          },
+          "without": {
+            "type": "string",
+            "description": "A teammate's name: also his games when that teammate did not play (no box score line, or 0 minutes, in a game his team played)."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Player trends",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "lazyedge_account",
       "title": "LazyEdge account",
       "description": "Says whether this connection is signed in to a LazyEdge account, which plan the account holds and what that plan opens here. Accounts on a LazyEdge plan see every NBA and NFL game here; without a sign-in the connector answers with the free version. Set sign_in to true only when the user asks to sign in or connect their LazyEdge account, or asks for a game the free version does not open: that starts the LazyEdge sign-in.",

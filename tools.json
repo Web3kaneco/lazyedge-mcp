@@ -48,7 +48,7 @@
         "properties": {
           "game_id": {
             "type": "string",
-            "description": "One NBA game, by the game_id that nba_games returns (an ESPN event id). Today's games when left out."
+            "description": "One NBA game, by the game_id that nba_games returns. Today's games when left out."
           },
           "player": {
             "type": "string",
@@ -89,7 +89,7 @@
         "properties": {
           "game_id": {
             "type": "string",
-            "description": "One NBA game, by the game_id that nba_games returns (an ESPN event id). Today's games when left out."
+            "description": "One NBA game, by the game_id that nba_games returns. Today's games when left out."
           },
           "team": {
             "type": "string",
@@ -120,7 +120,7 @@
         "properties": {
           "game_id": {
             "type": "string",
-            "description": "One NBA game, by the game_id that nba_games returns (an ESPN event id). Today's games when left out."
+            "description": "One NBA game, by the game_id that nba_games returns. Today's games when left out."
           },
           "team": {
             "type": "string",
@@ -145,7 +145,7 @@
         "properties": {
           "game_id": {
             "type": "string",
-            "description": "One NBA game, by the game_id that nba_games returns (an ESPN event id). Today's games when left out."
+            "description": "One NBA game, by the game_id that nba_games returns. Today's games when left out."
           },
           "team": {
             "type": "string",

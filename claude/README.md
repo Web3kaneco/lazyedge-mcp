@@ -2,7 +2,7 @@
 
 LazyEdge prices every NBA and NFL game with its own model, before the start and during play, and sets each number beside the live market price. Every pregame call is graded in public at https://lazyedge.net/results.
 
-This plugin connects Claude to LazyEdge's remote server at `https://api.lazyedge.net/v1/mcp` and adds six skills:
+This plugin connects Claude to LazyEdge's remote server at `https://api.lazyedge.net/v1/mcp/directory`, the address listed in Claude's connectors directory, and adds six skills:
 
 - **tonight:** tonight's NBA and NFL slate in one brief, with each game's start time, our winner and chance, the market price beside it, the biggest disagreements and the late injury news.
 - **game:** one game end to end, with the spread and total, the player props, the injury news and the live numbers once it starts.
@@ -24,7 +24,7 @@ Then ask in plain language, or run a skill by name, such as `/lazyedge:tonight` 
 
 ## What is free
 
-One NBA game a day, and one NFL game on NFL days, in full, with no account. The graded record, NBA hit rates and the research tools are free in full. Signing in to a LazyEdge account from the connector opens every game the account's plan covers.
+One NBA game a day, and one NFL game on NFL days, in full, with no account. The graded record, NBA hit rates and the research tools are free in full. Asking Claude to connect a LazyEdge account in the chat opens every game for LazyEdge members.
 
 ## Read only
 

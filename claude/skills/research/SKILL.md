@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research NBA and NFL history the way a bettor does, from LazyEdge's graded record of finished games this season. Covers a team against the spread and the total, two teams' meetings, how the closing line itself has done, a player's splits including the games a teammate missed, and how LazyEdge's own picks did on a team. Free with no account. Use when someone asks about trends, a team's or player's history, head to head, how favorites or overs have done, or what happens when a player sits.
+description: NBA and NFL trends from LazyEdge's graded record of finished games this season. Covers a team against the spread and the total, two teams' meetings, how the closing line itself has done, a player's splits including the games a teammate missed, and how LazyEdge's own picks did on a team. Free with no account. Use when someone asks about trends, a team's or player's history, head to head, how favorites or overs have done, or what happens when a player sits.
 ---
 
 # Research

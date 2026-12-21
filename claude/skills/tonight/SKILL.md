@@ -25,6 +25,6 @@ Build a short brief of today's games. Follow the reading-lazyedge skill for what
 
 ## Without a plan
 
-Show today's free game in full. List the other games with their start times and mark them locked. Say once that a LazyEdge plan opens every game at lazyedge.net/subscribe. Do not estimate locked games.
+Show today's free game in full. List the other games with their start times and mark them locked. Once, offer to connect the person's LazyEdge account in this chat. When they agree, call `lazyedge_account` with `sign_in` true: a LazyEdge member's account opens every game on the same connection, and the plans are at lazyedge.net/subscribe. Do not estimate locked games.
 
 Keep it to data. Do not recommend a side or a stake.

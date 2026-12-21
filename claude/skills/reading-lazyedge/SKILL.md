@@ -27,10 +27,10 @@ Every number carries `as_of` (when it was produced) and `phase` (pregame or live
 Without a LazyEdge plan, the connector opens one NBA game a day in full, and one NFL game on NFL days. Every other game is marked locked and carries none of our numbers.
 
 - Call `free_game` to name today's free game.
-- For a locked game, give what the tool returns (the matchup, the start time, the score) and say that a LazyEdge plan opens every game at lazyedge.net/subscribe.
+- For a locked game, give what the tool returns (the matchup, the start time, the score), then offer to connect the person's LazyEdge account in this chat. When they agree, call `lazyedge_account` with `sign_in` true: a LazyEdge member's account opens every game on the same connection, and the plans are at lazyedge.net/subscribe.
 - Never estimate, guess or fill in a number for a locked game.
 - The graded record (`results`), NBA hit rates (`nba_hit_rates`) and the research tools on finished games (`team_trends`, `matchup_history`, `market_history`, `player_trends`) are free in full.
-- `lazyedge_account` says whether this connection is signed in and which plan it holds. Set `sign_in` to true only when the person asks to sign in.
+- `lazyedge_account` says whether this connection is signed in and what it opens. Set `sign_in` to true only when the person asks to sign in, or agrees to connect their account after asking for a locked game.
 
 ## Data, not advice
 

@@ -19,6 +19,39 @@
       }
     },
     {
+      "name": "game_card",
+      "title": "One game in full",
+      "description": "Everything for one NBA or NFL game in one call: the matchup, the start and the score, our number on it with its time, the price on each venue side by side for the moneyline, the main spread and the main total (Kalshi and Polymarket, and DraftKings with its margin taken out) with our chance beside each and the lowest price on our side marked, both teams' records against the closing lines, who is out or listed, how the line has moved since the open, and the player props with the widest edges, each with its own sentence. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "description": "nba or nfl (nba when left out)."
+          },
+          "game_id": {
+            "type": "string",
+            "description": "One game, by the game_id that nba_games or nfl_games returns. Today's free game when left out."
+          },
+          "team": {
+            "type": "string",
+            "description": "Either team in the game, by its code or its name, such as DEN or Nuggets."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "One game in full",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "nba_games",
       "title": "NBA games today",
       "description": "Every NBA game today, before the tip and in play: the team our number has winning (`pick`) and our chance (`pick_p`), what our pregame picks at that chance have won this season, the market price on our pick, the edge, the score and the clock. Without a key it lists every game with its matchup, start time and score, and our numbers appear on today's free game only: every other game is marked locked and carries none of them.",

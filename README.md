@@ -7,7 +7,7 @@
 LazyEdge prices every NBA and NFL game with its own model, before the start and during play, and sets each number beside the live Kalshi and Polymarket price. This is its remote MCP server. Add it to Claude, ChatGPT, Cursor, VS Code, Cline or any MCP client and ask about tonight's games in plain language.
 
 - **Server:** `https://api.lazyedge.net/v1/mcp` (Streamable HTTP)
-- **Free with no key:** one NBA game a day, and one NFL game on NFL days, in full. The graded record and NBA hit rates are free in full. Any other game answers with its matchup, start time and score.
+- **Free with no key:** one NBA game a day, and one NFL game on NFL days, in full. The graded record, NBA hit rates and the four research tools (team trends, matchup history, market history and player trends) are free in full. Any other game answers with its matchup, start time and score.
 - **With a LazyEdge API key:** every game. Send it as `Authorization: Bearer YOUR_KEY`. Plans are at [lazyedge.net/subscribe](https://lazyedge.net/subscribe).
 - **Read only:** every tool is marked read only and places nothing. LazyEdge publishes data, not trading advice.
 
@@ -85,6 +85,7 @@ Then ask, for example: *"What is LazyEdge's free game today, and who does it hav
 | Tool | What it answers |
 |---|---|
 | `free_game` | Today's free game, open to everyone without a key: the league, the matchup, the start time, our number now with when it was produced and whether it is pregame or live, how far it has moved since the start, and which tools open the rest of it |
+| `game_card` | Everything for one NBA or NFL game in one call: our number, the price on each venue side by side for the moneyline, the main spread and the main total, both teams' records against the closing lines, who is out, how the line has moved since the open, and the player props with the widest edges |
 | `nba_games` | Every NBA game today, before the tip and in play: the team our number has winning and our chance, what our pregame picks at that chance have won this season, the market price on our pick, the edge, the score and the clock |
 | `nba_props` | NBA player props for today's games: the line, our projection, our chance of the over beside the market's and the edge in percentage points, live once a game starts |
 | `nba_spreads` | Every NBA spread line on Kalshi and Polymarket for a game or a team today: our chance the team covers, the price on each venue and the edge |
@@ -96,11 +97,15 @@ Then ask, for example: *"What is LazyEdge's free game today, and who does it hav
 | `nfl_props` | NFL player props this week where a venue lists a line: our mean and median projection, our chance of the over at the line beside the market's, and the edge |
 | `nfl_prop_pairs` | Same-game NFL prop pairs whose legs move together: our chance both overs hit, priced together with the correlation measured since 2019, beside the two chances multiplied and each leg's chance and market price |
 | `results` | How our numbers have graded: an NBA night or NFL week, each finished game's pregame call on the winner, the spread and the total and whether it was right, and the season totals against the market |
+| `team_trends` | How an NBA or NFL team's finished games this season have landed: straight up, against the closing spread and over or under the closing total, split home and away, as the favorite and the underdog, and over its last 10 |
+| `matchup_history` | Two NBA or NFL teams' meetings this season: the date, the final, the closing spread and total, who covered, and our pregame call on each game |
+| `market_history` | How the closing line itself has done this season: how often favorites won and covered by the size of the spread, how often games went over by the size of the total, and how often the side a line moved toward came in |
+| `player_trends` | A player's finished games this season in one stat: his average, home and away, against one opponent, and in the games a named teammate did not play, each with its number of games |
 | `lazyedge_account` | Whether this connection is signed in to a LazyEdge account, which plan the account holds and what that plan opens here; it starts the LazyEdge sign-in only when the user asks to connect an account |
 
 Every tool's full definition, with its inputs, is in [tools.json](tools.json), refreshed each day from the live server.
 
-Without a key, the game tools answer in full for today's free game only, and `results` and `nba_hit_rates` are free in full. Every number says when it was produced and whether it is pregame or live.
+Without a key, the game tools answer in full for today's free game only, and `results`, `nba_hit_rates`, `team_trends`, `matchup_history`, `market_history` and `player_trends` are free in full. Every number says when it was produced and whether it is pregame or live.
 
 ## Links
 

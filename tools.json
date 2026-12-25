@@ -52,6 +52,53 @@
       }
     },
     {
+      "name": "top_edges",
+      "title": "Largest edges",
+      "description": "The largest edges on every NBA and NFL game still to start, in one list: winners, spreads, totals and player props where our chance is above the price, each with what it costs at the venue, our chance, the edge and the price where the gap closes, largest first by size. Beside them, which kinds of our plays have won the most this season, by league, market and our chance, with the average price, and how each size of edge has done. Use it for the biggest edges or the highest expected value today or tomorrow. Each number is graded; this is data, not advice. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "description": "nba or nfl (both when left out)."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7,
+            "description": "1 for today, 2 for today and tomorrow (when left out), up to 7."
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "winner",
+              "spread",
+              "total",
+              "prop"
+            ],
+            "description": "One kind of play only (all when left out)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Plays in each list (10 when left out)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Largest edges",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "nba_games",
       "title": "NBA games today",
       "description": "Every NBA game today, before the tip and in play: the team our number has winning (`pick`) and our chance (`pick_p`), what our pregame picks at that chance have won this season, the market price on our pick, the edge, the score and the clock. Without a key it lists every game with its matchup, start time and score, and our numbers appear on today's free game only: every other game is marked locked and carries none of them.",

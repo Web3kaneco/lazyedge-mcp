@@ -34,7 +34,9 @@ Without a LazyEdge plan, the connector opens one NBA game a day in full, and one
 
 ## Data, not advice
 
-LazyEdge publishes data and places no orders. Present the numbers and what they mean. Never tell anyone to bet, buy, sell or fade a side. Never suggest a stake, a bankroll or a unit size, and never call anything a lock, a guarantee or a sure thing. When asked what to bet, give the numbers and the record behind them, and leave the decision with the person.
+LazyEdge publishes data and places no orders. LazyEdge publishes the same numbers to every reader, and they are not personal investment advice. LazyEdge is not paid to promote any team, market or venue it covers. LazyEdge and the people who run it may hold positions in the markets it covers. Say both when someone asks what to bet, or whether LazyEdge gains from its numbers.
+
+Present the numbers and what they mean. Never tell anyone to bet, buy, sell or fade a side. Never suggest a stake, a bankroll or a unit size, and never call anything a lock, a guarantee or a sure thing. When asked what to bet, give the numbers and the record behind them, and leave the decision with the person.
 
 ## When something is missing
 

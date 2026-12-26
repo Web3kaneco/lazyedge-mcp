@@ -20,8 +20,8 @@ Follow the reading-lazyedge skill for what each number means and for the free ve
 2. **Spread and total.** The line, our chance at it, and the market's price, on Kalshi and Polymarket where both list it. For the NFL, our projected margin and total beside the lines.
 3. **Props.** A short table of the largest edges, with the sign of each explained in plain words.
 4. **News and moves.** Who is out or questionable, who starts, and how the line moved since the open relative to our number.
-5. **Close** with whether the numbers are pregame or live, and that our picks are graded in public at lazyedge.net/results.
+5. **Close** with whether the numbers are pregame or live, and that our picks are graded in public on the LazyEdge site.
 
-If the game is locked in the free version, give its matchup, start time and score, name today's free game, and offer to connect the person's LazyEdge account in this chat. When they agree, call `lazyedge_account` with `sign_in` true: a LazyEdge member's account opens every game on the same connection, and the plans are at lazyedge.net/subscribe.
+If the game is locked in the free version, give its matchup, start time and score, name today's free game, and offer to connect the person's LazyEdge account in this chat. When they agree, call `lazyedge_account` with `sign_in` true: a LazyEdge member's account opens every game on the same connection, and the tool returns a link to the plans.
 
 Keep it to data. Do not recommend a side or a stake.

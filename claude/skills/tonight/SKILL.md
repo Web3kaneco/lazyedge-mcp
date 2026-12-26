@@ -21,10 +21,10 @@ Build a short brief of today's games. Follow the reading-lazyedge skill for what
   - the game where our number and the market's differ most, by the edge's size;
   - our most confident winner, by chance, with the record of our picks at that chance when the tool gives it;
   - the biggest line move since the open and which way it went relative to our number, or the biggest status change in the injury news.
-- **Close with** the time the numbers were read, that pregame numbers can change at the tip, and the graded record at lazyedge.net/results.
+- **Close with** the time the numbers were read, that pregame numbers can change at the tip, and that every pregame pick is graded in public on the LazyEdge site.
 
 ## Without a plan
 
-Show today's free game in full. List the other games with their start times and mark them locked. Once, offer to connect the person's LazyEdge account in this chat. When they agree, call `lazyedge_account` with `sign_in` true: a LazyEdge member's account opens every game on the same connection, and the plans are at lazyedge.net/subscribe. Do not estimate locked games.
+Show today's free game in full. List the other games with their start times and mark them locked. Once, offer to connect the person's LazyEdge account in this chat. When they agree, call `lazyedge_account` with `sign_in` true: a LazyEdge member's account opens every game on the same connection, and the tool returns a link to the plans. Do not estimate locked games.
 
 Keep it to data. Do not recommend a side or a stake.

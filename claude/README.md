@@ -1,8 +1,8 @@
 # LazyEdge for Claude
 
-LazyEdge prices every NBA and NFL game with its own model, before the start and during play, and sets each number beside the live market price. Every pregame call is graded in public at https://lazyedge.net/results.
+LazyEdge prices every NBA and NFL game with its own model, before the start and during play, and sets each number beside the live market price. Every pregame call is graded in public on the LazyEdge site.
 
-This plugin connects Claude to LazyEdge's remote server at `https://api.lazyedge.net/v1/mcp?via=plugin` and adds six skills:
+This plugin connects Claude to LazyEdge's remote server and adds six skills:
 
 - **tonight:** tonight's NBA and NFL slate in one brief, with each game's start time, our winner and chance, the market price beside it, the biggest disagreements and the late injury news.
 - **game:** one game end to end, with the spread and total, the player props, the injury news and the live numbers once it starts.
@@ -11,16 +11,9 @@ This plugin connects Claude to LazyEdge's remote server at `https://api.lazyedge
 - **research:** finished games, with team trends against the closing spread and total, head to head, the market's own record and player splits.
 - **reading-lazyedge:** what each number means and how fresh it is.
 
-## Install
+## Use it
 
-In Claude Code:
-
-```
-/plugin marketplace add Web3kaneco/lazyedge-mcp
-/plugin install lazyedge@lazyedge
-```
-
-Then ask in plain language, or run a skill by name, such as `/lazyedge:tonight` or `/lazyedge:research Celtics`.
+Ask in plain language, such as "who does LazyEdge have tonight", or run a skill by its name, such as tonight or research.
 
 ## What is free
 
@@ -34,4 +27,4 @@ LazyEdge publishes the same numbers to every reader, and they are not personal i
 
 Every tool only reads. LazyEdge places no bets or trades, holds no one's money and publishes data, not advice. Every number is a probability from a model, with the time it was produced.
 
-Support: support@lazyedge.net. Privacy: https://lazyedge.net/privacy. Terms: https://lazyedge.net/terms.
+The plugin sends LazyEdge what a tool needs to answer: the sport, team, player, game, stat or line you ask about. The support, privacy and terms pages are linked from this listing.

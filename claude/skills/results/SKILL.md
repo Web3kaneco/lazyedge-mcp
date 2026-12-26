@@ -17,6 +17,6 @@ Every LazyEdge pregame pick is graded against the final score in public. This sk
 - **The period.** Each graded game: the matchup, the final score, our pregame winner and whether it was right, and the spread and total calls and whether each was right, when the tool gives them.
 - **The totals.** The record for the period and for the season, beside the market favorite's record over the same games when the tool gives it.
 - **The misses.** Name them plainly. The record is published with its misses on purpose.
-- **Close** with the full graded record at lazyedge.net/results.
+- **Close** by saying the full graded record is public on the LazyEdge site, with the link the tool returns.
 
 Report only what the tool returns. Do not add records from memory, and do not describe the record as a promise about future games.

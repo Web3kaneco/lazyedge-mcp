@@ -1,8 +1,8 @@
 {
   "name": "lazyedge",
   "displayName": "LazyEdge",
-  "version": "1.1.3",
-  "description": "LazyEdge's own NBA and NFL numbers beside the live Kalshi and Polymarket prices, before the start and in play, with skills for tonight's slate, player props, a single game, how the picks graded and research into past games. One NBA game a day, and one NFL game on NFL days, is free with no account, and a LazyEdge member signs in from the chat to open every game.",
+  "version": "1.1.4",
+  "description": "LazyEdge's own NBA and NFL numbers beside the live Kalshi and Polymarket prices, before the start and in play, with skills for tonight's slate, player props, a single game, how the picks graded and research into past games. One NBA game a day, and one NFL game on NFL days, is free with no account, and a LazyEdge member signs in from the chat to open every game. LazyEdge publishes the same numbers to every reader, and they are not personal investment advice. LazyEdge is not paid to promote any team, market or venue it covers. LazyEdge and the people who run it may hold positions in the markets it covers.",
   "author": {
     "name": "Lazy Ventures Inc.",
     "email": "support@lazyedge.net",
@@ -22,7 +22,7 @@
     "polymarket",
     "player-props"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://lazyedge.net/mcp",
   "supportUrl": "https://lazyedge.net/contact",
   "privacyPolicyUrl": "https://lazyedge.net/privacy",

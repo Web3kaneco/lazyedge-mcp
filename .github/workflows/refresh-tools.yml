@@ -62,3 +62,19 @@ jobs:
           git add tools.json
           git commit -m "tools.json: refreshed from the live server"
           git push
+      # The README's table is written by hand.  Five tools went live without a row in it (2026-12-23), so a tool it does
+      # not name fails this run, after tools.json is saved.
+      - name: The README names every tool
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          tools = [t["name"] for t in json.loads(Path("tools.json").read_text(encoding="utf-8"))["tools"]]
+          rows = {ln.split("`")[1] for ln in readme.splitlines() if ln.startswith("| `")}
+          missing, extra = [t for t in tools if t not in rows], sorted(rows - set(tools))
+          if missing or extra:
+              raise SystemExit(f"README.md's table: missing {missing}, no longer served {extra}")
+          print(f"README.md names all {len(tools)} tools")
+          PY

@@ -122,7 +122,7 @@
     {
       "name": "nba_props",
       "title": "NBA player props",
-      "description": "NBA player props for today's games: the line, our projection, our chance of the over, the market's and the edge in percentage points, live once a game starts. Largest edges first by size, on either side: a negative edge means the market prices the over above our chance. In play it also answers how many minutes a player has left tonight (`minutes_left`, about), how many they have played, and who was on the floor at our last update (`on_floor`), for any player in the game asked for by name, with or without a prop line. It has no next substitution and no time for one: say so, and give the minutes left and who was on the floor. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "description": "NBA player props for today's games: the line, our projection, our chance of the over, the market's and the edge in percentage points, live once a game starts. Largest edges first by size, on either side: a negative edge means the market prices the over above our chance. In play it also answers how many minutes a player has left tonight (`minutes_left`, about), how many they have played, and who was on the floor at our last update (`on_floor`), for any player in the game asked for by name, with or without a prop line. It has no next substitution and no time for one: say so, and give the minutes left and who was on the floor. Before the tip, give `minutes` with a player to see our numbers at those minutes, not the ones we project, as in \"what if Curry plays 38 minutes?\": `your_minutes` holds the projection, the chance of the over and the edge there, beside our own. Only that player moves, never a teammate. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -133,6 +133,12 @@
           "player": {
             "type": "string",
             "description": "Part of a player's name."
+          },
+          "minutes": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 48,
+            "description": "Your own minutes for the player named by player, before the tip, to see our numbers at those minutes, not the ones we project."
           },
           "stat": {
             "type": "string",

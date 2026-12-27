@@ -122,7 +122,7 @@
     {
       "name": "nba_props",
       "title": "NBA player props",
-      "description": "NBA player props for today's games: the line, our projection, our chance of the over, the market's and the edge in percentage points, live once a game starts. Largest edges first by size, on either side: a negative edge means the market prices the over above our chance. In play it also answers how many minutes a player has left tonight (`minutes_left`, about), how many they have played, and who was on the floor at our last update (`on_floor`), for any player in the game asked for by name, with or without a prop line. It has no next substitution and no time for one: say so, and give the minutes left and who was on the floor. Before the tip, give `minutes` with a player to see our numbers at those minutes, not the ones we project, as in \"what if Curry plays 38 minutes?\": `your_minutes` holds the projection, the chance of the over and the edge there, beside our own. Only that player moves, never a teammate. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "description": "NBA player props for today's games: the line, our projection, our chance of the over, the market's and the edge in percentage points, live once a game starts. The list answers which props are best in this order, and `part` says which a row is. \"expected to hit\": the players we expect to reach or stay under the number, where the market has the same side ahead. \"edge\": our chance is above the price, at 50 cents or more. \"high risk\": we give it more of a chance than its price does, but the market expects a miss, the line is tiny or his role is in question (`risk`). `side`, `our_chance`, `trading_at`, `trading_at_odds` and `edge_left_pp` are the side, our chance on it, what it costs now in cents and as odds, and the points left at that price. `read` leads with the player's own numbers. The first part has hit most often this season and the last least often. In play it also answers how many minutes a player has left tonight (`minutes_left`, about), how many they have played, and who was on the floor at our last update (`on_floor`), for any player in the game asked for by name, with or without a prop line. It has no next substitution and no time for one: say so, and give the minutes left and who was on the floor. Before the tip, give `minutes` with a player to see our numbers at those minutes, not the ones we project, as in \"what if Curry plays 38 minutes?\": `your_minutes` holds the projection, the chance of the over and the edge there, beside our own. Only that player moves, never a teammate. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -150,11 +150,19 @@
             ],
             "description": "pts (points), reb (rebounds), ast (assists) or 3pm (threes made). Every stat when left out."
           },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "expected",
+              "edge"
+            ],
+            "description": "expected for only the props we expect to hit, edge for every prop by the size of its edge. Every part, in order, when left out."
+          },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 60,
-            "description": "Rows to return, largest edge first by size, negative edges included."
+            "description": "Rows to return: half are the props we expect to hit, then the largest edges by size, then the high risk ones."
           }
         },
         "additionalProperties": false
@@ -362,7 +370,7 @@
     {
       "name": "nfl_props",
       "title": "NFL player props",
-      "description": "NFL player props this week where a venue lists a line: our mean and median projection, our chance of the over at the line, the market's and the edge. Largest edges first by size, on either side, role questions left out. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "description": "NFL player props this week where a venue lists a line: our mean and median projection beside the line, our own chance of the over and what each side costs, the ones we expect to hit first, role questions left out. Before the kickoff the edge is given on quarterback rushing yards and tight end catches and yards (`edge_shown`), and in play on every line. `p_basis` own or raw says no market's price is in our chance; on `market` the row has our projection and no chance. The list answers which props are best in this order, and `part` says which a row is. \"expected to hit\": the players we expect to reach or stay under the number, where the market has the same side ahead. \"edge\": our chance is above the price, at 50 cents or more. \"high risk\": we give it more of a chance than its price does, but the market expects a miss, the line is tiny or his role is in question (`risk`). `side`, `our_chance`, `trading_at`, `trading_at_odds` and `edge_left_pp` are the side, our chance on it, what it costs now in cents and as odds, and the points left at that price. `read` leads with the player's own numbers. The first part has hit most often this season and the last least often. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -384,11 +392,19 @@
             ],
             "description": "pass_yds (passing yards), rush_yds (rushing yards), rec_yds (receiving yards) or receptions. Every stat when left out."
           },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "expected",
+              "edge"
+            ],
+            "description": "expected for only the props we expect to hit, edge for every prop by the size of its edge. Every part, in order, when left out."
+          },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 60,
-            "description": "Rows to return, largest edge first by size, negative edges included."
+            "description": "Rows to return: half are the props we expect to hit, then the largest edges by size, then the high risk ones."
           }
         },
         "additionalProperties": false
@@ -403,7 +419,7 @@
     {
       "name": "nfl_prop_pairs",
       "title": "NFL same-game prop pairs",
-      "description": "Same-game NFL prop pairs this week whose legs move together (a QB's passing yards with a teammate's receiving yards or catches, one receiver's catches with his yards): our chance both overs hit priced together with the correlation measured on every season since 2019, beside the two chances multiplied, and our chance and the market's on each leg. Strongest first; `favoured` marks a pair whose two overs we both favour at or above the market. With game_id and two legs it prices those two props instead, any two in the game, over or under, at any line. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
+      "description": "Same-game NFL prop pairs this week whose legs move together (a QB's passing yards with a teammate's receiving yards or catches, one receiver's catches with his yards): the chance both overs hit priced together with the correlation measured on every season since 2019, beside the two chances multiplied. `priced_on` says whose chances the legs carry: the market's prices, or ours, as in play. Strongest first; `favoured` marks a pair whose two overs we both favour at or above the market. With game_id and two legs it prices those two props instead, any two in the game, over or under, at any line. Without a key it answers for today's free game only. Asked about any other game, it returns none of our numbers: it says that any LazyEdge plan opens every game and names today's free game.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -473,6 +489,27 @@
       },
       "annotations": {
         "title": "NFL same-game prop pairs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "nfl_playoffs",
+      "title": "NFL playoff picture",
+      "description": "The NFL playoff picture now: both conferences' seeds and records, who has clinched, who is out, every game left for each team still in it, the bracket and the dates and results of each round, and how the playoffs reach our number, with the games they moved this week and by how many points. With team, that team's seed, status and games left. Use it for any question on the playoff race, a seed, clinching, elimination or whether our model counts them. It has no chance of making the playoffs and no list of clinching scenarios. Free without a key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "team": {
+            "type": "string",
+            "description": "One NFL team by its code or its name, such as CLE, Cleveland or Browns (the whole picture when left out)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "NFL playoff picture",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false
@@ -636,13 +673,12 @@
     {
       "name": "player_trends",
       "title": "Player trends",
-      "description": "A player's finished games this season in one stat: his average, home and away, against one opponent, and in the games a named teammate did not play, each with its number of games and its dates, and with a line how often each went over it. NBA stats, and the NFL's passing, rushing and receiving yards and catches. Free without a key.",
+      "description": "A player's finished games this season. With no stat, his season in every stat at once: what he averages, his last 10 and, in the NFL, his yards a catch or a carry, his targets a game and his touchdowns. With a stat, that one in full: his average, home and away, against one opponent, and in the games a named teammate did not play, each with its number of games and its dates, and with a line how often each went over it. NBA stats, and the NFL's passing, rushing and receiving yards and catches. Free without a key.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "player",
-          "stat"
+          "player"
         ],
         "properties": {
           "sport": {
@@ -672,7 +708,7 @@
               "rec_yds",
               "receptions"
             ],
-            "description": "NBA: pts, reb, ast, 3pm (threes made), pra (points, rebounds and assists), stl or blk. NFL: pass_yds, rush_yds, rec_yds (receiving yards) or receptions."
+            "description": "NBA: pts, reb, ast, 3pm (threes made), pra (points, rebounds and assists), stl or blk. NFL: pass_yds, rush_yds, rec_yds (receiving yards) or receptions. Every stat when left out."
           },
           "line": {
             "type": "number",

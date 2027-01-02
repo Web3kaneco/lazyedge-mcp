@@ -22,6 +22,9 @@ concurrency:
 
 jobs:
   refresh:
+    # A push to main is a new version to Claude's directory, and a new version closes an appeal that is open.  While one
+    # is open the repository variable DIRECTORY_APPEAL is `open` and this job waits.
+    if: ${{ vars.DIRECTORY_APPEAL != 'open' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

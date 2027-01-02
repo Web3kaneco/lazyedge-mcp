@@ -1,0 +1,81 @@
+name: Plugin version check
+
+# Stops a plugin version that Claude's plugin directory would refuse, before it is merged (2027-01-02).
+#
+# Versions 1.1.3, 1.1.4, 1.1.5 and 1.1.7 were refused for an address that changed along with other things, images that
+# moved, and web addresses in the text.  This compares the pull request with the live version, which the tag
+# `directory-live` names.  After the directory serves a new version, move the tag to its commit.
+#
+# The check lives here, in the workflow, rather than as a script: the directory accepts scripts in a plugin repository
+# only from verified organizations.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare with the live version
+        run: |
+          python - directory-live HEAD <<'PY'
+          import json
+          import re
+          import subprocess
+          import sys
+
+          LIVE, NEW = (sys.argv[1:] + ["directory-live", "HEAD"])[:2]
+          MANIFEST, MARKET, SERVER = "claude/.claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "claude/.mcp.json"
+          ADDRESS = re.compile(r"https?://|lazyedge\.net|```", re.I)
+          FIXED = re.compile(r"\.(png|jpe?g|gif|svg|webp|ico|avif|bmp|woff2?|ttf|otf|eot)$", re.I)
+
+
+          def git(*args):
+              return subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+
+
+          def read(at, path):
+              return json.loads(git("show", f"{at}:{path}"))
+
+
+          def without_version(d):
+              if isinstance(d, dict):
+                  return {k: without_version(v) for k, v in d.items() if k != "version"}
+              return [without_version(v) for v in d] if isinstance(d, list) else d
+
+
+          def version(at):
+              own, listed = read(at, MANIFEST)["version"], [p["version"] for p in read(at, MARKET)["plugins"] if "version" in p]
+              return own, {own, *listed}
+
+
+          changed = git("diff", "--name-only", "--no-renames", LIVE, NEW, "--", "claude", ".claude-plugin").split()
+          wrong = [f"{f}: an image or a font must stay exactly as it is in the live version" for f in changed if FIXED.search(f)]
+          for f in git("ls-tree", "-r", "--name-only", NEW, "--", "claude").split():
+              if f.endswith(".md"):
+                  found = sorted(set(ADDRESS.findall(git("show", f"{NEW}:{f}"))))
+                  wrong += [f"{f}: no web address and no code block in the plugin's text, found {found}"] if found else []
+          if SERVER in changed:
+              more = [f for f in changed if f not in (SERVER, MANIFEST, MARKET)]
+              more += [f for f in (MANIFEST, MARKET) if without_version(read(LIVE, f)) != without_version(read(NEW, f))]
+              wrong += [f"{f}: the server's address goes in a version of its own, with nothing else changed" for f in more]
+          if changed:
+              (was, _), (now, every) = version(LIVE), version(NEW)
+              if len(every) > 1:
+                  wrong.append(f"the two version numbers differ: {sorted(every)}")
+              if tuple(map(int, now.split("."))) <= tuple(map(int, was.split("."))):
+                  wrong.append(f"the plugin changed and its version did not go up: {was} to {now}")
+          if wrong:
+              raise SystemExit("The directory would refuse this version:\n" + "\n".join(f"- {w}" for w in wrong))
+          print(f"{len(changed)} plugin files changed since the live version; nothing the directory refuses")
+          PY

@@ -86,6 +86,7 @@ Then ask, for example: *"What is LazyEdge's free game today, and who does it hav
 |---|---|
 | `free_game` | Today's free game, open to everyone without a key: the league, the matchup, the start time, our number now with when it was produced and whether it is pregame or live, how far it has moved since the start, and which tools open the rest of it |
 | `game_card` | Everything for one NBA or NFL game in one call: our number, the price on each venue side by side for the moneyline, the main spread and the main total, both teams' records against the closing lines, who is out, how the line has moved since the open, and the player props with the widest edges |
+| `top_edges` | The largest edges on every NBA and NFL game still to start, in one list: winners, spreads, totals and player props, each with its price, our chance and the edge, largest first by size, beside which kinds of our plays have won the most this season |
 | `nba_games` | Every NBA game today, before the tip and in play: the team our number has winning and our chance, what our pregame picks at that chance have won this season, the market price on our pick, the edge, the score and the clock |
 | `nba_props` | NBA player props for today's games: the line, our projection, our chance of the over beside the market's and the edge in percentage points, live once a game starts |
 | `nba_spreads` | Every NBA spread line on Kalshi and Polymarket for a game or a team today: our chance the team covers, the price on each venue and the edge |
@@ -95,7 +96,9 @@ Then ask, for example: *"What is LazyEdge's free game today, and who does it hav
 | `line_moves` | DraftKings' opening spread, total and moneyline beside its line now for each game still to start, and which way each moved relative to our number |
 | `nfl_games` | This week's NFL games: our pick and chance, our projected score, the market's chance, our margin and total beside the spread and total lines, and the strongest edge on each game |
 | `nfl_props` | NFL player props this week where a venue lists a line: our mean and median projection, our chance of the over at the line beside the market's, and the edge |
+| `nfl_news` | NFL player news, newest first: who was added to the injury list, whose status moved and who came off it, and for a game, a team or a player, everyone on the list now and the quarterback we project for each team |
 | `nfl_prop_pairs` | Same-game NFL prop pairs whose legs move together: our chance both overs hit, priced together with the correlation measured since 2019, beside the two chances multiplied and each leg's chance and market price |
+| `nfl_playoffs` | The NFL playoff picture now: both conferences' seeds and records, who has clinched and who is out, the games left for each team, the bracket, and the games the playoffs moved in our number this week |
 | `results` | How our numbers have graded: an NBA night or NFL week, each finished game's pregame call on the winner, the spread and the total and whether it was right, and the season totals against the market |
 | `team_trends` | How an NBA or NFL team's finished games this season have landed: straight up, against the closing spread and over or under the closing total, split home and away, as the favorite and the underdog, and over its last 10 |
 | `matchup_history` | Two NBA or NFL teams' meetings this season: the date, the final, the closing spread and total, who covered, and our pregame call on each game |
